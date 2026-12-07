@@ -1,0 +1,351 @@
+---
+const title = 'Versalo: translate your Shopify store into 30 languages';
+const description =
+  'Versalo translates your whole Shopify store into 30 languages in one click. Products, checkout and emails, kept in sync. Starter plan $19/month.';
+const ogTitle = 'Sell in 30 languages by Friday';
+const ogDescription =
+  'One click translates your Shopify store into 30 languages. Starter plan $19/month.';
+const canonical = new URL('/', Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+
+const benefits = [
+  {
+    title: 'One click, 30 languages',
+    body: 'Connect your Shopify store and Versalo translates products, collections, pages, checkout and order emails. No spreadsheets, no copy-pasting.',
+  },
+  {
+    title: 'Found in every market',
+    body: 'Each language gets its own indexable URL with hreflang tags, so shoppers in Madrid or Munich find you in their own language on Google.',
+  },
+  {
+    title: 'Always in sync',
+    body: 'Add a product or change a price and the translations update on their own. Tweak any line by hand and Versalo keeps your edit.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Versalo: Sell in 30 languages by Friday" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f1b3d" />
+    <link rel="icon" href="data:," />
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+    </script>
+  </head>
+  <body>
+    <header class="wrap top">
+      <span class="logo">Versalo</span>
+      <a class="top-cta" href="#signup">Get started</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">For Shopify store owners</p>
+          <h1>Sell in 30 languages by Friday</h1>
+          <p class="lede">
+            Versalo translates your whole Shopify store into 30 languages in one click, so shoppers
+            abroad can browse, trust and check out in their own language.
+          </p>
+          <a class="button" href="#signup">Start with Starter, $19/month</a>
+        </div>
+      </section>
+
+      <section class="wrap benefits" aria-labelledby="benefits-title">
+        <h2 id="benefits-title">Why store owners switch to Versalo</h2>
+        <div class="grid">
+          {
+            benefits.map((b) => (
+              <article class="card" data-benefit>
+                <h3>{b.title}</h3>
+                <p>{b.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="wrap pricing" aria-labelledby="pricing-title">
+        <h2 id="pricing-title">Simple pricing</h2>
+        <article class="card plan" data-plan="starter">
+          <h3>Starter</h3>
+          <p class="price"><strong>$19</strong>/month</p>
+          <ul>
+            <li>30 languages</li>
+            <li>Products, pages, checkout and emails</li>
+            <li>Automatic sync when you edit your store</li>
+            <li>Cancel any time</li>
+          </ul>
+          <a class="button" href="#signup">Choose Starter</a>
+        </article>
+      </section>
+
+      <section class="wrap signup" id="signup" aria-labelledby="signup-title">
+        <h2 id="signup-title">Get started with Starter</h2>
+        <p>Leave your name and email and we will send you the one-click install link.</p>
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" />
+            <p id="name-error" class="error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              aria-describedby="email-error"
+            />
+            <p id="email-error" class="error" aria-live="polite"></p>
+          </div>
+          <button class="button" type="submit">Start selling in 30 languages</button>
+        </form>
+        <p id="signup-status" class="success" role="status"></p>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <p>Versalo is a fictional product. &copy; 2026</p>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const form = document.getElementById('signup-form');
+        const name = document.getElementById('name');
+        const email = document.getElementById('email');
+        const status = document.getElementById('signup-status');
+        const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        let sent = false;
+
+        const setError = (input, message) => {
+          document.getElementById(input.id + '-error').textContent = message;
+          if (message) input.setAttribute('aria-invalid', 'true');
+          else input.removeAttribute('aria-invalid');
+        };
+
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (sent) return;
+
+          const nameValue = name.value.trim();
+          const nameOk = nameValue !== '';
+          const emailOk = EMAIL.test(email.value.trim());
+          setError(name, nameOk ? '' : 'Please enter your name.');
+          setError(email, emailOk ? '' : 'Please enter a valid email, like ana@yourshop.com.');
+          if (!nameOk || !emailOk) {
+            (nameOk ? email : name).focus();
+            return;
+          }
+
+          sent = true;
+          window.dataLayer.push({ event: 'generate_lead', plan: 'starter' });
+          form.hidden = true;
+          status.textContent = 'Thanks, ' + nameValue + '! Check your inbox for your install link.';
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #1e293b;
+    background: #f8fafc;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15;
+    color: #0f1b3d;
+    margin: 0 0 0.5em;
+  }
+  p {
+    margin: 0 0 1em;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .logo {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #0f1b3d;
+    font-size: 1.15rem;
+  }
+  .top-cta {
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+  .hero {
+    background: #0f1b3d;
+    color: #e2e8f0;
+    padding: 3.5rem 0 4rem;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: clamp(2.25rem, 8vw, 4rem);
+    max-width: 14ch;
+  }
+  .eyebrow {
+    color: #86efac;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+  }
+  .lede {
+    font-size: 1.15rem;
+    max-width: 38rem;
+    margin-bottom: 1.75rem;
+  }
+  .button {
+    display: inline-block;
+    background: #15803d;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    border: 0;
+    border-radius: 0.5rem;
+    padding: 0.85rem 1.25rem;
+    cursor: pointer;
+    text-align: center;
+  }
+  .button:hover {
+    background: #166534;
+  }
+  .button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+  }
+  section.wrap {
+    padding-top: 3.5rem;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+  }
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+  .plan {
+    max-width: 24rem;
+    border: 2px solid #15803d;
+  }
+  .price {
+    font-size: 1.1rem;
+    color: #475569;
+  }
+  .price strong {
+    font-size: 2.5rem;
+    color: #0f1b3d;
+  }
+  .plan ul {
+    padding-left: 1.2rem;
+    margin: 0 0 1.5rem;
+  }
+  .plan .button {
+    width: 100%;
+  }
+  .signup {
+    padding-bottom: 3.5rem;
+  }
+  form {
+    max-width: 28rem;
+  }
+  .field {
+    margin-bottom: 0.75rem;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  input {
+    display: block;
+    width: 100%;
+    font: inherit;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #94a3b8;
+    border-radius: 0.5rem;
+    background: #fff;
+  }
+  input[aria-invalid='true'] {
+    border-color: #b91c1c;
+  }
+  .error {
+    color: #b91c1c;
+    font-size: 0.9rem;
+    margin: 0.3rem 0 0;
+    min-height: 1.4em;
+  }
+  form .button {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .success {
+    font-weight: 700;
+    color: #15803d;
+    font-size: 1.15rem;
+  }
+  .foot {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    color: #475569;
+    font-size: 0.9rem;
+  }
+</style>

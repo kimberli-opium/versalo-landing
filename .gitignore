@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.netlify/
+.DS_Store
+# hiring task capture, not part of the site
+*.pdf
+# local build notes
+BUILD-LOG.md
+php-review.md
