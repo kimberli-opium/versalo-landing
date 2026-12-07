@@ -132,11 +132,11 @@ const benefits = [
         const name = document.getElementById('name');
         const email = document.getElementById('email');
         const status = document.getElementById('signup-status');
-        const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
         let sent = false;
 
         const setError = (input, message) => {
-          document.getElementById(input.id + '-error').textContent = message;
+          document.getElementById(input.getAttribute('aria-describedby')).textContent = message;
           if (message) input.setAttribute('aria-invalid', 'true');
           else input.removeAttribute('aria-invalid');
         };
@@ -147,7 +147,7 @@ const benefits = [
 
           const nameValue = name.value.trim();
           const nameOk = nameValue !== '';
-          const emailOk = EMAIL.test(email.value.trim());
+          const emailOk = EMAIL_PATTERN.test(email.value.trim());
           setError(name, nameOk ? '' : 'Please enter your name.');
           setError(email, emailOk ? '' : 'Please enter a valid email, like ana@yourshop.com.');
           if (!nameOk || !emailOk) {

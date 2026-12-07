@@ -55,5 +55,19 @@ test('no horizontal scroll at 390px', async ({ page }) => {
 });
 
 test('dataLayer exists before any submit', async ({ page }) => {
-  expect(await page.evaluate(() => Array.isArray((window as unknown as { dataLayer: unknown }).dataLayer))).toBe(true);
+  expect(await page.evaluate(() => Array.isArray(window.dataLayer))).toBe(true);
+});
+
+test('no horizontal scroll at 390px with errors shown or a long name in the success message', async ({ page }) => {
+  const overflow = () =>
+    page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+  await page.getByRole('button', { name: /start/i }).click();
+  expect(await overflow()).toBeLessThanOrEqual(0);
+
+  await page.getByLabel('Name').fill('Bartholomew'.repeat(12));
+  await page.getByLabel('Email').fill('a-really-long-address-for-a-shop-owner@an-equally-long-shop-domain.com');
+  await page.getByRole('button', { name: /start/i }).click();
+  await expect(page.getByRole('status')).toContainText(/thanks/i);
+  expect(await overflow()).toBeLessThanOrEqual(0);
 });

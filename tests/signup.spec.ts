@@ -1,10 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 
-type DataLayerEntry = Record<string, unknown>;
-
 const leadEvents = (page: Page) =>
   page.evaluate(() =>
-    ((window as unknown as { dataLayer?: DataLayerEntry[] }).dataLayer ?? []).filter(
+    (window.dataLayer ?? []).filter(
       (e) => e.event === 'generate_lead',
     ),
   );
@@ -66,7 +64,7 @@ test('fixing a field clears its error', async ({ page }) => {
 
 test('valid submit shows success without reload and pushes generate_lead exactly once', async ({ page }) => {
   // A marker on window survives only if the page does not reload.
-  await page.evaluate(() => ((window as unknown as { __noReload: boolean }).__noReload = true));
+  await page.evaluate(() => (window.__noReload = true));
   let navigated = false;
   page.on('framenavigated', (f) => {
     if (f === page.mainFrame()) navigated = true;
@@ -80,7 +78,7 @@ test('valid submit shows success without reload and pushes generate_lead exactly
   await expect(page.getByRole('status')).toContainText(/thanks/i);
   expect(navigated).toBe(false);
   expect(page.url()).toBe(urlBefore);
-  expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
+  expect(await page.evaluate(() => window.__noReload)).toBe(true);
 
   // Submitting again (Enter key, double click) must not push a second event.
   await page.evaluate(() => document.querySelector('form')?.requestSubmit());
